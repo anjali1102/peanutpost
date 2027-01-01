@@ -12,6 +12,8 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/geist": "^6.0.2",
+    "@fontsource-variable/quicksand": "^6.0.2",
+    "@fontsource/zen-maru-gothic": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
