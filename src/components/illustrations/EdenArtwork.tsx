@@ -260,6 +260,221 @@ export function AnyaPortrait({ className }: { className?: string }) {
   )
 }
 
+export function YorPortrait({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 180 180"
+      fill="none"
+      className={cn('shrink-0', className)}
+      aria-label="Yor Forger operative illustration"
+    >
+      {/* Circular pastel frame */}
+      <circle cx="90" cy="90" r="82" fill="#FFF8F4" stroke="#DF9AA6" strokeWidth="3" />
+      <circle cx="90" cy="90" r="74" fill="#FBE8EA" />
+
+      {/* Long dark hair back */}
+      <path
+        d="M44 96C42 54 62 34 90 34C118 34 138 54 136 96L140 144C128 152 114 156 90 156C66 156 52 152 40 144L44 96Z"
+        fill="#352A2F"
+        stroke="#241C20"
+        strokeWidth="2.4"
+      />
+
+      {/* Thorn Princess / warm sweater shoulders */}
+      <path
+        d="M50 154C53 132 68 122 90 122C112 122 127 132 130 154"
+        fill="#9B3E48"
+        stroke="#5E232A"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <path d="M74 123L90 137L106 123" fill="#352A2F" stroke="#E2B95E" strokeWidth="2" />
+      <circle cx="90" cy="136" r="3.5" fill="#E2B95E" />
+
+      {/* Face */}
+      <ellipse cx="90" cy="88" rx="31" ry="30" fill="#FFE9DE" stroke="#6E4A4A" strokeWidth="2.2" />
+
+      {/* Gold rose headband */}
+      <path
+        d="M58 66C68 54 112 54 122 66"
+        stroke="#E2B95E"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+      <circle cx="62" cy="64" r="6" fill="#E6C16C" stroke="#9C7A32" strokeWidth="1.5" />
+      <circle cx="118" cy="64" r="6" fill="#E6C16C" stroke="#9C7A32" strokeWidth="1.5" />
+
+      {/* Bangs & side locks */}
+      <path
+        d="M58 75C62 52 74 44 90 44C106 44 118 52 122 75C113 67 106 72 99 76C94 68 86 68 81 76C74 72 67 67 58 75Z"
+        fill="#3B2F35"
+        stroke="#241C20"
+        strokeWidth="2"
+      />
+      <path
+        d="M57 76C53 96 54 120 60 136"
+        stroke="#3B2F35"
+        strokeWidth="8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M123 76C127 96 126 120 120 136"
+        stroke="#3B2F35"
+        strokeWidth="8"
+        strokeLinecap="round"
+      />
+
+      {/* Ruby eyes */}
+      <ellipse cx="75" cy="90" rx="5.8" ry="6.8" fill="#B74A55" stroke="#362225" strokeWidth="1.8" />
+      <ellipse cx="105" cy="90" rx="5.8" ry="6.8" fill="#B74A55" stroke="#362225" strokeWidth="1.8" />
+      <circle cx="73.5" cy="87.5" r="2" fill="#FFFFFF" />
+      <circle cx="103.5" cy="87.5" r="2" fill="#FFFFFF" />
+
+      {/* Soft blush & gentle smile */}
+      <ellipse cx="65" cy="99" rx="5" ry="2.6" fill="#F4A3AE" opacity="0.65" />
+      <ellipse cx="115" cy="99" rx="5" ry="2.6" fill="#F4A3AE" opacity="0.65" />
+      <path
+        d="M84 103C87 106.5 93 106.5 96 103"
+        stroke="#7D4A4E"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function LoidPortrait({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 180 180"
+      fill="none"
+      className={cn('shrink-0', className)}
+      aria-label="Loid Forger operative illustration"
+    >
+      {/* Circular pastel frame */}
+      <circle cx="90" cy="90" r="82" fill="#FFF8F4" stroke="#9AB898" strokeWidth="3" />
+      <circle cx="90" cy="90" r="74" fill="#EAF2E9" />
+
+      {/* Sage-green Twilight suit shoulders */}
+      <path
+        d="M46 154C49 130 66 120 90 120C114 120 131 130 134 154"
+        fill="#4D6655"
+        stroke="#334639"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      {/* Shirt & burgundy tie */}
+      <path d="M75 121L90 144L105 121Z" fill="#FFFDF9" stroke="#D5CBC0" strokeWidth="1.5" />
+      <path d="M87 125H93L95 144L90 150L85 144Z" fill="#924049" />
+      {/* Gold WISE lapel pin */}
+      <circle cx="67" cy="135" r="3" fill="#E3BC67" stroke="#9C7A32" strokeWidth="1" />
+
+      {/* Face */}
+      <ellipse cx="90" cy="87" rx="31" ry="31" fill="#FFE8DA" stroke="#6B534B" strokeWidth="2.2" />
+
+      {/* Swept blond hair */}
+      <path
+        d="M57 82C54 54 70 38 92 38C114 38 128 54 124 82C118 66 106 60 92 64C80 56 66 64 57 82Z"
+        fill="#E8CA7A"
+        stroke="#9F7E3D"
+        strokeWidth="2.2"
+      />
+      <path
+        d="M78 44C84 52 94 56 106 54"
+        stroke="#C5A352"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+
+      {/* Calm steel-blue eyes */}
+      <ellipse cx="75" cy="88" rx="5.2" ry="5.8" fill="#4E7085" stroke="#303E47" strokeWidth="1.7" />
+      <ellipse cx="105" cy="88" rx="5.2" ry="5.8" fill="#4E7085" stroke="#303E47" strokeWidth="1.7" />
+      <circle cx="73.5" cy="86" r="1.8" fill="#FFFFFF" />
+      <circle cx="103.5" cy="86" r="1.8" fill="#FFFFFF" />
+
+      {/* Eyebrows & composed smile */}
+      <path d="M68 78L81 80" stroke="#9F7E3D" strokeWidth="2" strokeLinecap="round" />
+      <path d="M112 78L99 80" stroke="#9F7E3D" strokeWidth="2" strokeLinecap="round" />
+      <path
+        d="M83 102C87 105 93 105 97 102"
+        stroke="#7A5A52"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function BondPortrait({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 180 180"
+      fill="none"
+      className={cn('shrink-0', className)}
+      aria-label="Bond Forger operative illustration"
+    >
+      {/* Circular pastel frame */}
+      <circle cx="90" cy="90" r="82" fill="#FFF8F4" stroke="#CFB8A3" strokeWidth="3" />
+      <circle cx="90" cy="90" r="74" fill="#F7EFE5" />
+
+      {/* Fluffy chest */}
+      <path
+        d="M52 154C54 132 68 122 90 122C112 122 126 132 128 154"
+        fill="#FFFFFF"
+        stroke="#8C7A6B"
+        strokeWidth="2.4"
+      />
+
+      {/* Floppy ears */}
+      <ellipse cx="52" cy="90" rx="13" ry="26" fill="#EFE8E0" stroke="#8C7A6B" strokeWidth="2.2" />
+      <ellipse cx="128" cy="90" rx="13" ry="26" fill="#EFE8E0" stroke="#8C7A6B" strokeWidth="2.2" />
+
+      {/* Fluffy head */}
+      <circle cx="90" cy="86" r="38" fill="#FFFFFF" stroke="#8C7A6B" strokeWidth="2.4" />
+
+      {/* Eyes */}
+      <circle cx="74" cy="82" r="4.5" fill="#4B3633" />
+      <circle cx="106" cy="82" r="4.5" fill="#4B3633" />
+      <circle cx="72.5" cy="80.5" r="1.5" fill="#FFFFFF" />
+      <circle cx="104.5" cy="80.5" r="1.5" fill="#FFFFFF" />
+
+      {/* Nose & happy mouth */}
+      <ellipse cx="90" cy="94" rx="7" ry="5" fill="#4B3633" />
+      <path
+        d="M82 103C85 107 90 106 90 102C90 106 95 107 98 103"
+        stroke="#6B534B"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+
+      {/* Signature black bowtie */}
+      <path d="M74 128L90 135L74 142Z" fill="#3F3836" />
+      <path d="M106 128L90 135L106 142Z" fill="#3F3836" />
+      <circle cx="90" cy="135" r="4" fill="#2A2423" />
+    </svg>
+  )
+}
+
+export function OperativePortrait({
+  operative,
+  className,
+}: {
+  operative: OperativeId
+  className?: string
+}) {
+  switch (operative) {
+    case 'loid':
+      return <LoidPortrait className={className} />
+    case 'yor':
+      return <YorPortrait className={className} />
+    case 'bond':
+      return <BondPortrait className={className} />
+    case 'anya':
+    default:
+      return <AnyaPortrait className={className} />
+  }
+}
+
 export function OperativeAvatar({
   operative,
   className,
