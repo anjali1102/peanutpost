@@ -63,8 +63,20 @@ export function OperativeGate({ onAuthenticated }: OperativeGateProps) {
         return { error: 'Please enter your Eden passcode.' }
       }
 
-      await new Promise((resolve) => setTimeout(resolve, 250))
-      onAuthenticated(selectedRole)
+      const endpoint = mode === 'register' ? '/api/auth/register' : '/api/auth/login'
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        return { error: result.error ?? 'Authentication failed.' }
+      }
+
+      onAuthenticated(result.user?.role ?? selectedRole)
       return { error: null }
     },
     { error: null },
@@ -132,7 +144,7 @@ export function OperativeGate({ onAuthenticated }: OperativeGateProps) {
                 id="eden-email"
                 name="email"
                 type="email"
-                defaultValue="anya@eden.academy"
+                // defaultValue="anya@eden.academy"
                 placeholder="anya@eden.academy"
                 className="h-10 w-full rounded-lg border border-[#dfd0c4] bg-white px-3 text-sm text-[#4b3633] placeholder:text-[#b29e98] focus:border-[#e28f96] focus:outline-none"
               />
@@ -150,7 +162,7 @@ export function OperativeGate({ onAuthenticated }: OperativeGateProps) {
                   id="eden-password"
                   name="password"
                   type={showPassword ? 'text' : 'password'}
-                  defaultValue="peanuts-stella-007"
+                  // defaultValue="peanuts-stella-007"
                   placeholder="••••••••"
                   className="h-10 w-full rounded-lg border border-[#dfd0c4] bg-white pl-3 pr-10 text-sm text-[#4b3633] placeholder:text-[#b29e98] focus:border-[#e28f96] focus:outline-none"
                 />
