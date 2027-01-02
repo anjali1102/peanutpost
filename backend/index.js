@@ -2,6 +2,7 @@ import cookieParser from 'cookie-parser'
 import express from 'express'
 import './db.js'
 import authRouter from './routes/auth.js'
+import missionsRouter from './routes/missions.js'
 
 const app = express()
 app.set('trust proxy', 1)
@@ -20,6 +21,7 @@ app.get('/',(req, res)=>{
 })
 
 app.use('/api/auth', authRouter)
+app.use('/api/missions', missionsRouter)
 
 // Centralized error handler (must have 4 args)
 app.use((err, _req, res, _next) => {
