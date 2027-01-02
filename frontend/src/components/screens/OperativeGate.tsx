@@ -64,11 +64,16 @@ export function OperativeGate({ onAuthenticated }: OperativeGateProps) {
       }
 
       const endpoint = mode === 'register' ? '/api/auth/register' : '/api/auth/login'
+      const payload =
+        mode === 'register'
+          ? { email, password, role: selectedRole }
+          : { email, password }
+
       const response = await fetch(endpoint, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify(payload),
       })
 
       const result = await response.json().catch(() => ({}))
@@ -181,32 +186,34 @@ export function OperativeGate({ onAuthenticated }: OperativeGateProps) {
               </div>
             </div>
 
-            <div>
-              <span className="mb-2 block text-xs font-bold text-[#5d4642]">
-                Role
-              </span>
-              <div className="grid grid-cols-4 gap-2">
-                {OPERATIVE_LIST.map((op) => {
-                  const isSelected = selectedRole === op.id
-                  return (
-                    <button
-                      key={op.id}
-                      type="button"
-                      onClick={() => setSelectedRole(op.id)}
-                      className={cn(
-                        'flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-bold transition-all duration-200 active:scale-95',
-                        isSelected
-                          ? 'scale-[1.03] border-[#e08993] bg-[#fbe6e8] text-[#6d373d] shadow-xs ring-2 ring-[#f3c3c9]/60'
-                          : 'border-[#e4d5c9] bg-white text-[#6f5954] hover:-translate-y-0.5 hover:bg-[#faf4ea]',
-                      )}
-                    >
-                      <OperativeAvatar operative={op.id} className="h-5 w-5" />
-                      <span className="truncate">{op.jpName}</span>
-                    </button>
-                  )
-                })}
+            {mode === 'register' ? (
+              <div>
+                <span className="mb-2 block text-xs font-bold text-[#5d4642]">
+                  Role
+                </span>
+                <div className="grid grid-cols-4 gap-2">
+                  {OPERATIVE_LIST.map((op) => {
+                    const isSelected = selectedRole === op.id
+                    return (
+                      <button
+                        key={op.id}
+                        type="button"
+                        onClick={() => setSelectedRole(op.id)}
+                        className={cn(
+                          'flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-bold transition-all duration-200 active:scale-95',
+                          isSelected
+                            ? 'scale-[1.03] border-[#e08993] bg-[#fbe6e8] text-[#6d373d] shadow-xs ring-2 ring-[#f3c3c9]/60'
+                            : 'border-[#e4d5c9] bg-white text-[#6f5954] hover:-translate-y-0.5 hover:bg-[#faf4ea]',
+                        )}
+                      >
+                        <OperativeAvatar operative={op.id} className="h-5 w-5" />
+                        <span className="truncate">{op.jpName}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
+            ) : null}
 
             {state.error ? (
               <p className="rounded-lg bg-[#fbe5e6] px-3 py-2 text-xs font-semibold text-[#9d3c44]">

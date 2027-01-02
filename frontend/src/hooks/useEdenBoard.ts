@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { INITIAL_MISSIONS, INITIAL_QUOTES, OPERATIVE_LIST } from '@/data/seed'
 import type {
   BoardTab,
@@ -22,11 +22,39 @@ export interface NewMissionInput {
 
 export function useEdenBoard() {
   const [currentOperative, setCurrentOperative] = useState<OperativeId | null>(null)
+  const [isAuthLoading, setIsAuthLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<BoardTab>('home')
   const [isVaultOpen, setIsVaultOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [missions, setMissions] = useState<Mission[]>(INITIAL_MISSIONS)
   const [quotes, setQuotes] = useState<QuoteItem[]>(INITIAL_QUOTES)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function restoreSession() {
+      try {
+        const response = await fetch('/api/auth/me', {
+          credentials: 'include',
+          signal: controller.signal,
+        })
+        if (!response.ok) return
+        const payload = await response.json().catch(() => null)
+        if (payload?.user?.role) {
+          setCurrentOperative(payload.user.role)
+        }
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsAuthLoading(false)
+        }
+      }
+    }
+
+    restoreSession()
+    return () => controller.abort()
+  }, [])
 
   const signIn = useCallback((operative: OperativeId) => {
     setCurrentOperative(operative)
@@ -34,9 +62,16 @@ export function useEdenBoard() {
     setIsVaultOpen(false)
   }, [])
 
-  const signOut = useCallback(() => {
-    setCurrentOperative(null)
-    setIsVaultOpen(false)
+  const signOut = useCallback(async () => {
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include',
+      })
+    } finally {
+      setCurrentOperative(null)
+      setIsVaultOpen(false)
+    }
   }, [])
 
   const selectTab = useCallback((tab: BoardTab) => {
@@ -149,6 +184,7 @@ export function useEdenBoard() {
 
   return {
     currentOperative,
+    isAuthLoading,
     activeTab,
     isVaultOpen,
     searchQuery,

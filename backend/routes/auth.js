@@ -2,11 +2,13 @@ import crypto from 'node:crypto'
 import bcrypt from 'bcrypt'
 import { Router } from 'express'
 import db from '../db.js'
+import { requireAuth } from '../middleware/auth.js'
 import { validateAuthPayload } from '../utils/validation.js'
 
 const router = Router()
 const BCRYPT_ROUNDS = 12
 const DEFAULT_ROLE = 'anya'
+const ALLOWED_ROLES = new Set(['loid', 'yor', 'anya', 'bond'])
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000 // 7 days
 
 const createOperativeUser = db.prepare(
@@ -17,6 +19,9 @@ const getOperativeByEmail = db.prepare(
 )
 const createOperativeSession = db.prepare(
   'INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)',
+)
+const deleteOperativeSessionByToken = db.prepare(
+  'DELETE FROM sessions WHERE token = ?',
 )
 
 function issueSessionCookie(res, operativeId) {
@@ -40,12 +45,18 @@ router.post('/register', async (req, res, next) => {
     return res.status(400).json({ error })
   }
 
+  const requestedRole =
+    typeof req.body?.role === 'string' ? req.body.role.trim().toLowerCase() : ''
+  const assignedRole = ALLOWED_ROLES.has(requestedRole)
+    ? requestedRole
+    : DEFAULT_ROLE
+
   try {
     const passwordHash = await bcrypt.hash(data.password, BCRYPT_ROUNDS)
     const insertResult = createOperativeUser.run(
       data.email,
       passwordHash,
-      DEFAULT_ROLE,
+      assignedRole,
     )
 
     issueSessionCookie(res, insertResult.lastInsertRowid)
@@ -54,7 +65,7 @@ router.post('/register', async (req, res, next) => {
       user: {
         id: insertResult.lastInsertRowid,
         email: data.email,
-        role: DEFAULT_ROLE,
+        role: assignedRole,
       },
     })
   } catch (err) {
@@ -99,6 +110,19 @@ router.post('/login', async (req, res, next) => {
   } catch (err) {
     return next(err)
   }
+})
+
+router.get('/me', requireAuth, (req, res) => {
+  return res.status(200).json({ user: req.user })
+})
+
+router.post('/logout', (req, res) => {
+  const sessionCookieToken = req.cookies?.eden_session
+  if (sessionCookieToken) {
+    deleteOperativeSessionByToken.run(sessionCookieToken)
+  }
+  res.clearCookie('eden_session', { path: '/' })
+  return res.status(200).json({ ok: true })
 })
 
 export default router

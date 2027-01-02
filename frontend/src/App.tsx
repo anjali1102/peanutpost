@@ -9,6 +9,7 @@ import { useEdenBoard } from '@/hooks/useEdenBoard'
 export function App() {
   const {
     currentOperative,
+    isAuthLoading,
     activeTab,
     isVaultOpen,
     searchQuery,
@@ -26,6 +27,14 @@ export function App() {
     toggleQuoteLike,
     exportStats,
   } = useEdenBoard()
+
+  if (isAuthLoading) {
+    return (
+      <div className="eden-grid-bg flex min-h-screen items-center justify-center text-sm font-bold text-[#7a635e]">
+        Verifying Eden session...
+      </div>
+    )
+  }
 
   if (!currentOperative) {
     return <OperativeGate onAuthenticated={signIn} />
