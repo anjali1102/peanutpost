@@ -48,6 +48,8 @@ const ROLE_SHOWCASE_META: Record<
 export function OperativeGate({ onAuthenticated }: OperativeGateProps) {
   const [selectedRole, setSelectedRole] = useState<OperativeId>('anya')
   const [showPassword, setShowPassword] = useState(false)
+  const [mode, setMode] = useState<'login' | 'register'>('login')
+
 
   const [state, submitAction, isPending] = useActionState(
     async (_prevState: LoginState, formData: FormData): Promise<LoginState> => {
@@ -114,7 +116,7 @@ export function OperativeGate({ onAuthenticated }: OperativeGateProps) {
         <div className="flex flex-col justify-center bg-[#fdfbf7] p-6 sm:p-9 md:col-span-7">
           <div className="text-center">
             <h1 className="text-xl font-extrabold tracking-wide text-[#4b3633]">
-              OPERATIVE SIGN IN
+              {mode === 'register' ? 'New Operative ? Create An Account' : 'OPERATIVE LOGIN'}
             </h1>
           </div>
 
@@ -205,9 +207,22 @@ export function OperativeGate({ onAuthenticated }: OperativeGateProps) {
               disabled={isPending}
               className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#b96b73] bg-gradient-to-b from-[#eb9ca4] to-[#df868f] text-xs font-extrabold tracking-wider text-white shadow-sm transition-all hover:brightness-105 active:translate-y-px disabled:opacity-60 cursor-pointer"
             >
-              <span>{isPending ? 'VERIFYING...' : 'ENTER EDEN BOARD'}</span>
+              <span>
+                {isPending ? 'VERIFYING...' : mode === 'login' ? 'LOGIN' : 'REGISTER'}
+              </span>
               <Star className="h-3.5 w-3.5 fill-current" />
             </button>
+
+            <p className="text-center text-xs text-[#7a635e]">
+              {mode === 'register' ? 'Already have an account? ' : 'New operative? '}
+              <button
+                type="button"
+                onClick={() => setMode((prev) => (prev === 'login' ? 'register' : 'login'))}
+                className="font-bold text-[#b96b73] underline-offset-2 hover:underline cursor-pointer"
+              >
+                {mode === 'register' ? 'LOGIN' : 'REGISTER'}
+              </button>
+            </p>
           </form>
         </div>
       </div>
